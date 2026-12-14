@@ -8,7 +8,7 @@ export function preview(request,id){
     'cache-control':'private, no-store',
     'x-robots-tag':'noindex, nofollow',
     'referrer-policy':'no-referrer',
-    'content-security-policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    'content-security-policy':"default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
   };
   if(request.method!=='GET'||!slots.has(id))return new Response(null,{status:404,headers});
   return new Response(`<!doctype html><html lang="en"><meta charset="utf-8">

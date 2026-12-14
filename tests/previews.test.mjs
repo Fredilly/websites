@@ -7,6 +7,9 @@ for (const id of ['01','02']) test(`sealed preview ${id}`,async()=>{
  assert.equal(res.status,200);
  assert.match(res.headers.get('cache-control')||'',/no-store/);
  assert.match(res.headers.get('content-security-policy')||'',/connect-src 'none'/);
+ const policy=res.headers.get('content-security-policy');
+ assert.match(policy,/img-src data:;/);
+ assert.match(policy,/form-action 'none'/);
  const html=await res.text();
  assert.match(html,/sandbox="allow-scripts"/);
  assert.doesNotMatch(html,/allow-same-origin|<svg|tel:|mailto:/i);
