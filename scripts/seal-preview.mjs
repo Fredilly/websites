@@ -4,7 +4,7 @@ import {homedir} from 'node:os';
 import {join} from 'node:path';
 import {randomBytes,createCipheriv} from 'node:crypto';
 const [id,file]=process.argv.slice(2);
-if(!/^(01|02)$/.test(id)||!file) throw Error('Usage: node scripts/seal-preview.mjs 01 /private/demo.html');
+if(!/^\d{2}$/.test(id)||!file) throw Error('Usage: node scripts/seal-preview.mjs 03 /private/demo.html');
 const data=readFileSync(file);
 const key=randomBytes(32), iv=randomBytes(12);
 const cipher=createCipheriv('aes-256-gcm',key,iv);
