@@ -15,9 +15,11 @@ const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(dat
     "x-content-type-options": "nosniff", ...extra }
 });
 
+import {preview} from './preview.js';
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/preview/')) return preview(request, url.pathname.slice(9));
     if (url.pathname === "/api/health" && request.method === "GET") {
       return json({ status: "ok", service: "article6-websites", runtime: "cloudflare-workers" });
     }
