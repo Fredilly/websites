@@ -1,6 +1,10 @@
-import first from './sealed-01.json' with {type:'json'};
-import second from './sealed-02.json' with {type:'json'};
-const slots=new Map([['01',first],['02',second]]);
+import s01 from './sealed-01.json' with {type:'json'};
+import s02 from './sealed-02.json' with {type:'json'};
+import s03 from './sealed-03.json' with {type:'json'};
+import s04 from './sealed-04.json' with {type:'json'};
+import s05 from './sealed-05.json' with {type:'json'};
+import s06 from './sealed-06.json' with {type:'json'};
+const slots=new Map([['01',s01],['02',s02],['03',s03],['04',s04],['05',s05],['06',s06]]);
 
 export function preview(request,id){
   const headers={
