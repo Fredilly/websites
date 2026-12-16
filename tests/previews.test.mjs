@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
 const request=(path,method='GET')=>worker.fetch(new Request('https://websites.article6.org/preview/'+path,{method}),{ASSETS:{fetch:()=>new Response('fallback')}});
-for (const id of ['01','02','03','04','05','06']) test(`sealed preview ${id}`,async()=>{
+for (const id of ['01','02','03','04','05','06','07','08','09']) test(`sealed preview ${id}`,async()=>{
  const res=await request(id);
  assert.equal(res.status,200);
  assert.match(res.headers.get('cache-control')||'',/no-store/);
