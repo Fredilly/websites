@@ -4,7 +4,10 @@ import s03 from './sealed-03.json' with {type:'json'};
 import s04 from './sealed-04.json' with {type:'json'};
 import s05 from './sealed-05.json' with {type:'json'};
 import s06 from './sealed-06.json' with {type:'json'};
-const slots=new Map([['01',s01],['02',s02],['03',s03],['04',s04],['05',s05],['06',s06]]);
+import s07 from './sealed-07.json' with {type:'json'};
+import s08 from './sealed-08.json' with {type:'json'};
+import s09 from './sealed-09.json' with {type:'json'};
+const slots=new Map([['01',s01],['02',s02],['03',s03],['04',s04],['05',s05],['06',s06],['07',s07],['08',s08],['09',s09]]);
 
 export function preview(request,id){
   const headers={
